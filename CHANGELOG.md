@@ -47,6 +47,29 @@
 - 2026-12-20: Added `_plans/authentication.md`, a draft implementation plan
   for real login, sign up, sessions, route protection, and logout. Documentation
   only; no code changed.
+- 2026-12-20: Implemented authentication per `_plans/authentication-steps.md`.
+  Provider decision: a self-built, dependency-free option was chosen instead of
+  a hosted service, so no third-party account or keys are needed. Changes:
+  - Added `lib/auth/` (scrypt password hashing, HMAC-signed session tokens with
+    Web Crypto, file-backed user store in `data/users.json`, safe redirect
+    helper, redirect rules, cookie helpers, and constants).
+  - Added `app/actions/auth.ts` with server actions `signUp`, `logIn`, and `logOut`.
+  - Added `proxy.ts` at the project root (Next.js 16 request guard) to protect
+    `/heists/*` and redirect logged-in visits to `/login` and `/signup`.
+  - Changed the splash page (`app/(public)/page.tsx`) to redirect to `/heists`
+    or `/login`. Its intro text and footer are no longer shown there.
+  - `AuthForm` now submits through the server actions, shows errors and a
+    pending state, keeps the email after a failed submit, and passes the
+    return path on login.
+  - Login page reads the `from` query parameter.
+  - Added a "Log out" button to the Navbar.
+  - Added `AUTH_SECRET` setup (`.env.example`, README), gitignored `data/`, and
+    fixed the apostrophe lint error in `app/(dashboard)/heists/page.tsx`.
+  - Tests: 55 passing across password hashing, tokens, redirects, guard rules,
+    the user store (with a fake file system), server actions, AuthForm, and
+    Navbar. Type check and lint pass. `npm run build` succeeds.
+  - Browser-checked: sign up, short-password block, wrong and correct login,
+    deep-link return, log out, logged-in redirects, and splash redirects.
 - 2026-12-20: Rewrote `_plans/authentication.md` after reviewing the codebase.
   It now lists the routes and layouts, the component inventory, the AuthForm
   markup and state, the styling tokens and classes, the files likely to change,

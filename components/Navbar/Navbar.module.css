@@ -15,3 +15,8 @@
 svg.logo {
   display: inline-block;
 }
+
+.logout {
+  @apply cursor-pointer text-body underline-offset-4 hover:text-heading hover:underline;
+  @apply focus-visible:outline-2 focus-visible:outline-primary;
+}

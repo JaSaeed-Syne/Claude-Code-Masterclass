@@ -48,12 +48,16 @@ No Figma designs were used for this feature.
 
 ## Open Questions
 
-- Should a successful sign up go straight to `/heists`, or to `/login` so the user logs in again?
-- After login, should the user return to the page they originally asked for, such as a deep link to `/heists/[id]`?
-- How does a user log out? Where does the logout control live, and where does it send the user?
-- How long should a session last, and should a user stay logged in after closing the browser?
+Decided during implementation (see `_plans/authentication.md`):
+- Sign up goes straight to `/heists`.
+- After login, the user returns to the page they asked for, if it is a safe path on this site.
+- Logout is a "Log out" button in the Navbar. It clears the session and goes to `/login`.
+- Sessions last 7 days.
+
+Still open:
 - What should the app show when a session expires in the middle of a task, such as creating a heist?
 - Should the app remember the last visited page between visits?
+- Should the splash page (`/`) keep its intro content for visitors? The redirect rule means logged-out visitors go straight to `/login`, so the intro text and footer on `/` are no longer shown.
 
 ## Testing Guidelines
 

@@ -1,5 +1,11 @@
 import { render, screen } from "@testing-library/react"
-import { describe, it, expect } from "vitest"
+import { describe, it, expect, vi } from "vitest"
+
+vi.mock("@/app/actions/auth", () => ({
+  logIn: vi.fn(),
+  signUp: vi.fn(),
+  logOut: vi.fn(),
+}))
 
 // component imports
 import Navbar from "@/components/Navbar"
@@ -18,5 +24,11 @@ describe("Navbar", () => {
     const createLink = screen.getByRole("link", { name: /create heist/i })
     expect(createLink).toBeInTheDocument()
     expect(createLink).toHaveAttribute("href", "/heists/create")
+  })
+
+  it("renders a Log out button", () => {
+    render(<Navbar />)
+
+    expect(screen.getByRole("button", { name: /log out/i })).toHaveAttribute("type", "submit")
   })
 })

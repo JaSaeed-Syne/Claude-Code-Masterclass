@@ -34,6 +34,14 @@
   @apply w-full cursor-pointer;
 }
 
+.error {
+  @apply text-sm text-error;
+}
+
+.submit:disabled {
+  @apply cursor-not-allowed opacity-60;
+}
+
 .switch {
   @apply text-center text-sm;
 }

@@ -11,8 +11,8 @@
 - Package manager: npm.
 - Run all commands from the project root. Use relative paths in code and docs.
 - Not yet a git repository.
-- Not yet built: authentication, a data layer, and API routes. The
-  `(dashboard)` routes are intended to require login, but nothing enforces it yet.
+- Authentication is built with a local, dependency-free store (see Authentication below).
+  It is for development only. Replace `lib/auth/users.ts` with a real database before deploying.
 
 ## Structure
 
@@ -28,8 +28,22 @@
 - `components/` holds shared UI. Each component lives in its own folder with a
   `.tsx` file, an optional `.module.css` file, and an `index.ts` that re-exports it.
 - `tests/` mirrors the source layout, for example `tests/components/Navbar.test.tsx`.
+- `lib/auth/` holds all authentication logic (see Authentication below).
+- `app/actions/auth.ts` holds the server actions: `signUp`, `logIn`, and `logOut`.
+- `proxy.ts` at the project root is the Next.js 16 request guard. Its redirect rules live in `lib/auth/guard.ts`.
+- `specs/` holds feature specs, and `_plans/` holds implementation plans.
 - The `@/*` path alias maps to the project root. Example:
   `import Navbar from "@/components/Navbar"`.
+
+## Authentication
+
+- Users are stored in `data/users.json`, which is gitignored. `lib/auth/users.ts` is the only file that reads or writes it.
+- Passwords are hashed with scrypt (`lib/auth/password.ts`). Plain passwords are never stored or logged.
+- Sessions are an HMAC-signed token in an HTTP-only cookie named `pocket_heist_session`, valid for 7 days (`lib/auth/token.ts`, `lib/auth/session.ts`).
+- `AUTH_SECRET` (at least 32 characters) must be set in `.env.local`. The app throws a clear error if it is missing.
+- Redirects after login are restricted to paths on this site (`lib/auth/redirect.ts`).
+- The `/heists` routes require a session. `/login` and `/signup` redirect logged-in users to `/heists`.
+- Never store or log real passwords or the `AUTH_SECRET` value.
 
 ## Commands
 
