@@ -44,3 +44,6 @@
   only; no code changed.
 - 2026-12-20: Created the `_plans/` folder with a `.gitkeep` placeholder so
   git tracks it. No other files added.
+- 2026-12-20: Added `_plans/authentication.md`, a draft implementation plan
+  for real login, sign up, sessions, route protection, and logout. Documentation
+  only; no code changed.
