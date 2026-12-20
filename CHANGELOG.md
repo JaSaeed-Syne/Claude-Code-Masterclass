@@ -42,3 +42,5 @@
   between the splash page, login, sign up, and the heist pages, and lists open
   questions about sign up destination, logout, and sessions. Documentation
   only; no code changed.
+- 2026-12-20: Created the `_plans/` folder with a `.gitkeep` placeholder so
+  git tracks it. No other files added.
