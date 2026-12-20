@@ -47,3 +47,8 @@
 - 2026-12-20: Added `_plans/authentication.md`, a draft implementation plan
   for real login, sign up, sessions, route protection, and logout. Documentation
   only; no code changed.
+- 2026-12-20: Rewrote `_plans/authentication.md` after reviewing the codebase.
+  It now lists the routes and layouts, the component inventory, the AuthForm
+  markup and state, the styling tokens and classes, the files likely to change,
+  and a step-by-step plan tied to those files. Documentation only; no code
+  changed.
