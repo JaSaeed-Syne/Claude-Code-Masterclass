@@ -52,3 +52,7 @@
   markup and state, the styling tokens and classes, the files likely to change,
   and a step-by-step plan tied to those files. Documentation only; no code
   changed.
+- 2026-12-20: Added `_plans/authentication-steps.md`, a detailed step-by-step
+  breakdown of the authentication plan across eight phases. Each step lists its
+  goal, files, done criteria, and verification. Documentation only; no code
+  changed.
