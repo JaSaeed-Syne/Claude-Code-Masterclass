@@ -38,3 +38,7 @@
   `SignupPage` to `LoginPage`. Added `tests/components/AuthForm.test.tsx`.
   Tests (8 passing), type check, and lint pass; lint shows only the existing
   apostrophe error in `heists/page.tsx`.
+- 2026-12-20: Added `specs/auth-flow.md`, which defines the redirect rules
+  between the splash page, login, sign up, and the heist pages, and lists open
+  questions about sign up destination, logout, and sessions. Documentation
+  only; no code changed.
