@@ -70,6 +70,10 @@
     Navbar. Type check and lint pass. `npm run build` succeeds.
   - Browser-checked: sign up, short-password block, wrong and correct login,
     deep-link return, log out, logged-in redirects, and splash redirects.
+- 2026-12-21: Added `.claude/settings.json` with a PostToolUse hook that runs
+  `npm run lint` after every Edit, Write, or MultiEdit. If lint fails, the
+  errors are reported back to Claude. The hook was tested and passes on the
+  current code.
 - 2026-12-20: Updated `CLAUDE.md` to document the current codebase: routes,
   the components table, the authentication files and rules, the `proxy.ts`
   guard, styling classes, test layout and count, the environment setup command,
