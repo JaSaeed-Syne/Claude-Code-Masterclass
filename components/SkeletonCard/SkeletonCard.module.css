@@ -1,0 +1,44 @@
+@reference "../../app/globals.css";
+
+.card {
+  @apply bg-light rounded-xl p-6 w-full max-w-md;
+}
+
+.header {
+  @apply flex items-center gap-4 mb-8;
+}
+
+.avatar {
+  @apply bg-lighter rounded-full shrink-0 w-16 h-16;
+}
+
+.headerLines {
+  @apply flex flex-col gap-3 flex-1;
+}
+
+.body {
+  @apply flex flex-col gap-4;
+}
+
+.lineWide,
+.lineMedium,
+.lineFull,
+.lineShort {
+  @apply bg-lighter rounded-md h-4;
+}
+
+.lineWide {
+  @apply w-full;
+}
+
+.lineMedium {
+  @apply w-3/4;
+}
+
+.lineFull {
+  @apply w-full h-6;
+}
+
+.lineShort {
+  @apply w-2/3 h-6;
+}

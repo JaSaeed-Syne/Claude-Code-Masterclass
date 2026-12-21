@@ -1,0 +1,22 @@
+@reference "../../app/globals.css";
+
+.siteNav {
+  @apply bg-light px-2 py-4;
+}
+
+.siteNav nav {
+  @apply mx-auto max-w-6xl flex justify-between items-center;
+}
+
+.siteNav h1 {
+  @apply font-bold text-xl;
+}
+
+svg.logo {
+  display: inline-block;
+}
+
+.logout {
+  @apply cursor-pointer text-body underline-offset-4 hover:text-heading hover:underline;
+  @apply focus-visible:outline-2 focus-visible:outline-primary;
+}
