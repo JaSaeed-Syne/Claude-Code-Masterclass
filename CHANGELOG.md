@@ -70,6 +70,10 @@
     Navbar. Type check and lint pass. `npm run build` succeeds.
   - Browser-checked: sign up, short-password block, wrong and correct login,
     deep-link return, log out, logged-in redirects, and splash redirects.
+- 2026-12-20: Updated `CLAUDE.md` to document the current codebase: routes,
+  the components table, the authentication files and rules, the `proxy.ts`
+  guard, styling classes, test layout and count, the environment setup command,
+  and validation notes. All existing rules were kept.
 - 2026-12-20: Rewrote `_plans/authentication.md` after reviewing the codebase.
   It now lists the routes and layouts, the component inventory, the AuthForm
   markup and state, the styling tokens and classes, the files likely to change,
